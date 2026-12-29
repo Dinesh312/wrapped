@@ -1,0 +1,381 @@
+// ============================================================================
+// YOU & I WRAPPED 2026 — Editable Content & Media Manifest
+// ----------------------------------------------------------------------------
+// All 12 monthly chapters (6 photos/videos each) + the 5x5 Honorable Mentions
+// quilt (25 photos/videos). Edit titles, subtitles, or captions anytime below.
+// ============================================================================
+
+window.WRAPPED_2026_DATA = {
+    meta: {
+        year: "2026",
+        nextYear: "2027",
+        editionLabel: "ISSUE NO. 02 · SUNLIT EDITION",
+        // Optional: set to "./music.mp3" to override the built-in Web Audio synthesizer
+        customAudioUrl: "",
+    },
+
+    cover: {
+        kicker: "OUR YEAR IN FULL COLOR",
+        titleTop: "You & I",
+        titleBottom: "Wrapped",
+        year: "2026",
+        tagline: "Another spin around the sun, brighter than the last.",
+        ctaLabel: "Unwrap 2026",
+        stickers: [
+            { text: "365 DAYS", color: "coral" },
+            { text: "OUR FAVORITE CHAPTER", color: "marigold" },
+            { text: "PURE SUNSHINE", color: "mint" },
+        ],
+    },
+
+    openingLetter: {
+        badge: "DEAR YOU,",
+        dateStamp: "DEC 2026",
+        headline: "If 2025 was the trailer, 2026 was the whole movie.",
+        paragraphs: [
+            "Every ordinary day somehow turned into a core memory just because you were sitting next to me.",
+            "From unplanned detours and unstoppable giggles to quiet evenings where doing nothing felt like everything — thank you for making this year the warmest, brightest one yet.",
+        ],
+        signature: "Always yours",
+    },
+
+    bentoStats: {
+        badge: "CHAPTER 00 · BY THE NUMBERS",
+        headline: "2026 in Colorful Facts",
+        cards: [
+            {
+                number: "365",
+                label: "Days of being ridiculously lucky",
+                sub: "Not a single boring one with you",
+                accent: "coral",
+                size: "wide",
+                tag: "EVERY DAY",
+            },
+            {
+                number: "∞",
+                label: "Inside jokes nobody else gets",
+                sub: "Still laughing at the same 3 memes",
+                accent: "marigold",
+                size: "normal",
+                tag: "CHAOS",
+            },
+            {
+                number: "100%",
+                label: "My favorite person to eat with",
+                sub: "Even when we can't pick a restaurant",
+                accent: "mint",
+                size: "normal",
+                tag: "FOODIE",
+            },
+            {
+                number: "24/7",
+                label: "Living rent-free in my head",
+                sub: "Best roommate my brain ever had",
+                accent: "cobalt",
+                size: "normal",
+                tag: "ALWAYS",
+            }
+        ],
+    },
+
+    aura: {
+        badge: "OUR 2026 COLOR AURA",
+        headline: "What Our Year Felt Like",
+        summary:
+            "Warm tangerine sunsets, cozy mint afternoons, and electric berry laughs.",
+        traits: [
+            { title: "Golden Hour Walks", desc: "Long talks that made us forget the time", color: "coral" },
+            { title: "Spontaneous Food Runs", desc: "Cravings obeyed at suspicious hours", color: "marigold" },
+            { title: "Unfiltered Giggles", desc: "The kind where neither of us can breathe", color: "mint" },
+            { title: "Main Character Trips", desc: "Every new place felt like our movie set", color: "cobalt" },
+            { title: "Soft Comfort", desc: "Home wasn't a place — it was just you", color: "berry" },
+            { title: "Zero Skip Soundtrack", desc: "Every drive, every playlist, every hum", color: "lilac" },
+        ],
+    },
+
+    // =========================================================================
+    // 12 MONTHLY COLLAGE SLIDES — 6 ITEMS PER MONTH, SEASON-MATCHED PALETTES
+    // Layouts: "polaroid" | "magazine" | "filmstrip" | "postcard" | "gallery" | "bento"
+    // =========================================================================
+    collages: [
+        // --- WINTER ---
+        {
+            chapter: "01",
+            month: "JANUARY",
+            season: "WINTER",
+            layout: "polaroid",
+            theme: "theme-jan",
+            tag: "POLAROID PINBOARD",
+            title: "January · Frost & Fresh Starts",
+            subtitle: "Crisp winter skies and the first favorite moments of 2026",
+            photos: [
+                { src: "images/jan/IMG_4859.jpeg" },
+                { src: "images/jan/IMG_4868.jpeg" },
+                { src: "images/jan/IMG_4876.jpeg" },
+                { src: "images/jan/IMG_4897.jpeg" },
+                { src: "images/jan/IMG_4947.jpeg" },
+                { src: "images/jan/IMG_4954.jpeg" },
+            ],
+        },
+        {
+            chapter: "02",
+            month: "FEBRUARY",
+            season: "WINTER",
+            layout: "postcard",
+            theme: "theme-feb",
+            tag: "WASHI-TAPE POSTCARDS",
+            title: "February · Rose & Cozy Hearts",
+            subtitle: "Sweetest little dates, warm hugs, and rosy winter evenings",
+            photos: [
+                { src: "images/feb/IMG_5021.jpeg" },
+                { src: "images/feb/IMG_5035.jpeg" },
+                { src: "images/feb/IMG_5051.jpeg" },
+                { src: "images/feb/IMG_5089.jpeg" },
+                { src: "images/feb/IMG_5108.jpeg" },
+                { src: "images/feb/IMG_5116.jpeg" },
+            ],
+        },
+        // --- SPRING ---
+        {
+            chapter: "03",
+            month: "MARCH",
+            season: "SPRING",
+            layout: "magazine",
+            theme: "theme-mar",
+            tag: "EDITORIAL SPREAD",
+            title: "March · First Blooms & Fresh Mint",
+            subtitle: "Everything turning green and bright right alongside us",
+            photos: [
+                { src: "images/mar/IMG_5348.jpeg" },
+                { src: "images/mar/IMG_5352.jpeg" },
+                { src: "images/mar/IMG_5356.jpeg" },
+                { src: "images/mar/IMG_5387.jpeg" },
+                { src: "images/mar/IMG_5401.PNG" },
+                { src: "images/mar/IMG_5479.jpeg" },
+            ],
+        },
+        {
+            chapter: "04",
+            month: "APRIL",
+            season: "SPRING",
+            layout: "gallery",
+            theme: "theme-apr",
+            tag: "GALLERY FRAME WALL",
+            title: "April · Blossoms & Lilac Skies",
+            subtitle: "Pastel afternoons, spring showers, and soft petal colors",
+            photos: [
+                { src: "images/apr/IMG_5493.jpeg" },
+                { type: "video", src: "images/apr/IMG_5495.mp4", poster: "images/apr/IMG_5495-poster.jpg" },
+                { type: "video", src: "images/apr/IMG_5531.mp4", poster: "images/apr/IMG_5531-poster.jpg" },
+                { src: "images/apr/IMG_5535.jpeg" },
+                { src: "images/apr/IMG_5561.jpeg" },
+                { src: "images/apr/IMG_5592.jpeg" },
+            ],
+        },
+        {
+            chapter: "05",
+            month: "MAY",
+            season: "SPRING",
+            layout: "bento",
+            theme: "theme-may",
+            tag: "BENTO STORYBOARD",
+            title: "May · Buttercup & Wildflower Sun",
+            subtitle: "Warm golden mornings and days that stretched into forever",
+            photos: [
+                { src: "images/may/IMG_5659.jpeg" },
+                { src: "images/may/IMG_5664.jpeg" },
+                { type: "video", src: "images/may/IMG_5674.mp4", poster: "images/may/IMG_5674-poster.jpg" },
+                { src: "images/may/IMG_5757.jpeg" },
+                { src: "images/may/IMG_5761.jpeg" },
+                { type: "video", src: "images/may/IMG_5795.mp4", poster: "images/may/IMG_5795-poster.jpg" },
+            ],
+        },
+        // --- SUMMER ---
+        {
+            chapter: "06",
+            month: "JUNE",
+            season: "SUMMER",
+            layout: "filmstrip",
+            theme: "theme-jun",
+            tag: "35MM CONTACT SHEET",
+            title: "June · Poolside & Turquoise Skies",
+            subtitle: "Bright blue horizons, iced drinks, and early summer adventures",
+            photos: [
+                { src: "images/jun/5CB05B2C-31DD-43AB-ADCE-38EFCCB29693.jpg" },
+                { src: "images/jun/IMG_5806.jpeg" },
+                { type: "video", src: "images/jun/IMG_5821.mp4", poster: "images/jun/IMG_5821-poster.jpg" },
+                { type: "video", src: "images/jun/IMG_5824.mp4", poster: "images/jun/IMG_5824-poster.jpg" },
+                { type: "video", src: "images/jun/IMG_5827.mp4", poster: "images/jun/IMG_5827-poster.jpg" },
+                { src: "images/jun/IMG_5852.jpeg" },
+            ],
+        },
+        {
+            chapter: "07",
+            month: "JULY",
+            season: "SUMMER",
+            layout: "polaroid",
+            theme: "theme-jul",
+            tag: "POLAROID PINBOARD",
+            title: "July · Watermelon & High Summer",
+            subtitle: "Peak sunshine, loud laughs, and vibrant summer colors",
+            photos: [
+                { src: "images/jul/IMG_5887.jpeg" },
+                { type: "video", src: "images/jul/IMG_5932.mp4", poster: "images/jul/IMG_5932-poster.jpg" },
+                { src: "images/jul/IMG_5951.jpeg" },
+                { src: "images/jul/IMG_5974.jpeg" },
+                { src: "images/jul/IMG_5989.jpeg" },
+                { src: "images/jul/IMG_6004.jpeg" },
+            ],
+        },
+        {
+            chapter: "08",
+            month: "AUGUST",
+            season: "SUMMER",
+            layout: "magazine",
+            theme: "theme-aug",
+            tag: "EDITORIAL SPREAD",
+            title: "August · Golden Hour & Endless Sun",
+            subtitle: "Honey-gold evenings, road trip playlists, and late-summer glow",
+            photos: [
+                { src: "images/aug/4d0cc3fe-4321-4a33-be32-fd41ec08623c.jpg" },
+                { src: "images/aug/IMG_6038.jpeg" },
+                { src: "images/aug/IMG_6083.jpeg" },
+                { type: "video", src: "images/aug/IMG_6086.mp4", poster: "images/aug/IMG_6086-poster.jpg" },
+                { src: "images/aug/IMG_6098.jpeg" },
+                { src: "images/aug/IMG_6144.jpeg" },
+            ],
+        },
+        // --- AUTUMN ---
+        {
+            chapter: "09",
+            month: "SEPTEMBER",
+            season: "AUTUMN",
+            layout: "postcard",
+            theme: "theme-sep",
+            tag: "WASHI-TAPE POSTCARDS",
+            title: "September · Early Autumn & Golden Fields",
+            subtitle: "Soft ochre afternoons, gentle breezes, and warm harvest tones",
+            photos: [
+                { src: "images/sep/IMG_6174.jpeg" },
+                { src: "images/sep/IMG_6190.jpeg" },
+                { type: "video", src: "images/sep/IMG_6230.mp4", poster: "images/sep/IMG_6230-poster.jpg" },
+                { src: "images/sep/IMG_6263.PNG" },
+                { src: "images/sep/IMG_6332.jpeg" },
+                { src: "images/sep/IMG_6413.jpeg" },
+            ],
+        },
+        {
+            chapter: "10",
+            month: "OCTOBER",
+            season: "AUTUMN",
+            layout: "filmstrip",
+            theme: "theme-oct",
+            tag: "35MM CONTACT SHEET",
+            title: "October · Maple Leaves & Spiced Cider",
+            subtitle: "Burnt orange sunsets, cozy nights, and autumn cinema frames",
+            photos: [
+                { src: "images/oct/IMG_0025.jpeg" },
+                { src: "images/oct/IMG_0041.jpeg" },
+                { src: "images/oct/IMG_0150.jpeg" },
+                { type: "video", src: "images/oct/IMG_6420.mp4", poster: "images/oct/IMG_6420-poster.jpg" },
+                { src: "images/oct/IMG_6488.jpeg" },
+                { type: "video", src: "images/oct/IMG_6490.mp4", poster: "images/oct/IMG_6490-poster.jpg" },
+            ],
+        },
+        {
+            chapter: "11",
+            month: "NOVEMBER",
+            season: "AUTUMN",
+            layout: "gallery",
+            theme: "theme-nov",
+            tag: "GALLERY FRAME WALL",
+            title: "November · Cozy Sweaters & Cinnamon Skies",
+            subtitle: "Slow evenings, warm blankets, and grateful hearts",
+            photos: [
+                { src: "images/nov/IMG_0161.jpeg" },
+                { src: "images/nov/IMG_0253.jpeg" },
+                { src: "images/nov/IMG_0267.jpeg" },
+                { src: "images/nov/IMG_0271.jpeg" },
+                { type: "video", src: "images/nov/IMG_0309.mp4", poster: "images/nov/IMG_0309-poster.jpg" },
+                { type: "video", src: "images/nov/IMG_0313.mp4", poster: "images/nov/IMG_0313-poster.jpg" },
+            ],
+        },
+        // --- WINTER / FESTIVE ---
+        {
+            chapter: "12",
+            month: "DECEMBER",
+            season: "WINTER",
+            layout: "bento",
+            theme: "theme-dec",
+            tag: "BENTO STORYBOARD",
+            title: "December · Twinkle Lights & Festive Magic",
+            subtitle: "Wrapping up 2026 in evergreen, cranberry, and champagne gold",
+            photos: [
+                { src: "images/dec/8e4bab38-e60a-42f7-923a-eb8a8ee312e4.jpg" },
+                { src: "images/dec/IMG_0348.jpeg" },
+                { type: "video", src: "images/dec/IMG_0425.mp4", poster: "images/dec/IMG_0425-poster.jpg" },
+                { type: "video", src: "images/dec/IMG_0428.mp4", poster: "images/dec/IMG_0428-poster.jpg" },
+                { src: "images/dec/IMG_0453.jpeg" },
+                { src: "images/dec/IMG_0525.jpeg" },
+            ],
+        },
+    ],
+
+    // =========================================================================
+    // HONORABLE MENTIONS — STRICT 5x5 PHOTO & VIDEO QUILT (25 ITEMS)
+    // =========================================================================
+    honorableMentions: {
+        badge: "BONUS GALLERY · 25 SNAPSHOTS",
+        title: "Honorable Mentions",
+        subtitle: "25 little frames & clips that were way too good to leave behind — tap any tile to view",
+        photos: [
+            { src: "images/honorable/45c29783-89cd-4ffc-b152-42e14d208b30.jpg", caption: "Honorable Mention #01" },
+            { type: "video", src: "images/honorable/df429b86-28e1-475f-a03a-ee95ed57e5af.mp4", poster: "images/honorable/df429b86-28e1-475f-a03a-ee95ed57e5af-poster.jpg", caption: "Honorable Mention #02" },
+            { src: "images/honorable/e7e232f2-6b64-4998-9d88-08f1ccc85a49.jpg", caption: "Honorable Mention #03" },
+            { src: "images/honorable/IMG_0024.jpeg", caption: "Honorable Mention #04" },
+            { src: "images/honorable/IMG_0034.jpeg", caption: "Honorable Mention #05" },
+            { src: "images/honorable/IMG_0137.jpeg", caption: "Honorable Mention #06" },
+            { src: "images/honorable/IMG_0233.jpeg", caption: "Honorable Mention #07" },
+            { src: "images/honorable/IMG_0264.jpeg", caption: "Honorable Mention #08" },
+            { src: "images/honorable/IMG_0387.jpeg", caption: "Honorable Mention #09" },
+            { src: "images/honorable/IMG_0427.jpeg", caption: "Honorable Mention #10" },
+            { src: "images/honorable/IMG_0457.jpeg", caption: "Honorable Mention #11" },
+            { src: "images/honorable/IMG_0473.jpeg", caption: "Honorable Mention #12" },
+            { src: "images/honorable/IMG_0486.jpeg", caption: "Honorable Mention #13" },
+            { src: "images/honorable/IMG_0488.jpeg", caption: "Honorable Mention #14" },
+            { src: "images/honorable/IMG_0491.jpeg", caption: "Honorable Mention #15" },
+            { src: "images/honorable/IMG_5498.jpeg", caption: "Honorable Mention #16" },
+            { type: "video", src: "images/honorable/IMG_5547.mp4", poster: "images/honorable/IMG_5547-poster.jpg", caption: "Honorable Mention #17" },
+            { src: "images/honorable/IMG_5650.jpeg", caption: "Honorable Mention #18" },
+            { src: "images/honorable/IMG_5671.jpeg", caption: "Honorable Mention #19" },
+            { src: "images/honorable/IMG_5968.jpeg", caption: "Honorable Mention #20" },
+            { src: "images/honorable/IMG_6083.jpeg", caption: "Honorable Mention #21" },
+            { src: "images/honorable/IMG_6098.jpeg", caption: "Honorable Mention #22" },
+            { type: "video", src: "images/honorable/IMG_6297.mp4", poster: "images/honorable/IMG_6297-poster.jpg", caption: "Honorable Mention #23" },
+            { src: "images/honorable/IMG_6354.jpeg", caption: "Honorable Mention #24" },
+            { src: "images/honorable/IMG_6503.jpeg", caption: "Honorable Mention #25" },
+        ],
+    },
+
+    closingLetter: {
+        badge: "ONE LAST NOTE",
+        headline: "Thank you for being my favorite part of 2026.",
+        lines: [
+            "Looking through all of these makes one thing ridiculously clear:",
+            "my favorite version of life is the one right next to you.",
+            "Thank you for every laugh, every hug, every silly moment, and for choosing us — every single day.",
+            "This year marks one of the best years we will be sharing together.",
+        ],
+        postscript: "P.S. I already have big plans to outdo this in 2027.",
+    },
+
+    finale: {
+        kicker: "HERE'S TO OUR NEXT CHAPTER",
+        titleTop: "Happy New Year",
+        year: "2027",
+        subtitle: "More road trips, more snacks, more laughs, and way more photos with you.",
+        replayLabel: "Replay 2026",
+        confettiLabel: "Pop Confetti",
+        archiveLabel: "Revisit 2025",
+    },
+};

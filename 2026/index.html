@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>You &amp; I Wrapped 2026</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css?v=4" />
+    </head>
+    <body class="theme-cover">
+        <!-- Morphing Sunlit Color Blobs + Subtle Paper Grain -->
+        <div class="ambient-backdrop" aria-hidden="true">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+            <div class="floating-shapes" id="floatingShapes"></div>
+            <div class="paper-grain"></div>
+        </div>
+
+        <!-- Confetti Celebration Canvas -->
+        <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+        <!-- Top Story Chrome -->
+        <header class="top-chrome">
+            <div class="story-progress" id="storyProgress" role="tablist" aria-label="Wrapped slides"></div>
+            <div class="chrome-row">
+                <div class="chrome-left">
+                    <a href="../index.html" class="pill-link" title="All Wrapped Years">
+                        <span aria-hidden="true">←</span> Years
+                    </a>
+                    <span class="chapter-pill" id="chapterPill">COVER</span>
+                </div>
+                <div class="chrome-right">
+                    <span class="slide-counter" id="slideCounter">01 / 19</span>
+                    <a href="../2025/index.html" class="pill-link pill-link-subtle" title="Revisit 2025">
+                        2025
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Slides Stage (populated dynamically from data.js) -->
+        <main class="stage" id="slidesStage" aria-live="polite"></main>
+
+        <!-- Side Navigation Controls -->
+        <button class="edge-nav edge-nav-prev" id="prevBtn" aria-label="Previous slide">
+            <span>←</span>
+        </button>
+        <button class="edge-nav edge-nav-next" id="nextBtn" aria-label="Next slide">
+            <span>→</span>
+        </button>
+
+        <!-- Floating Soundtrack Pill -->
+        <div class="sound-pill" id="soundPill">
+            <button class="sound-toggle" id="musicToggleBtn" aria-label="Play or pause soundtrack">
+                <span class="eq-bars" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="sound-label" id="musicLabel">Play Music</span>
+            </button>
+            <button class="track-switch" id="trackSwitchBtn" title="Switch soundtrack" aria-label="Switch soundtrack">
+                ↻
+            </button>
+        </div>
+
+        <!-- Upgraded Gallery Lightbox Modal -->
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">✕</button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">←</button>
+            <figure class="lightbox-frame">
+                <img src="" alt="" id="lightboxImg" />
+                <video id="lightboxVideo" controls playsinline hidden></video>
+                <figcaption class="lightbox-meta">
+                    <span class="lightbox-caption" id="lightboxCaption"></span>
+                    <span class="lightbox-counter" id="lightboxCounter"></span>
+                </figcaption>
+            </figure>
+            <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">→</button>
+        </div>
+
+        <script src="data.js?v=4"></script>
+        <script src="music.js?v=4"></script>
+        <script src="script.js?v=4"></script>
+    </body>
+</html>

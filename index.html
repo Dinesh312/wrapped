@@ -3,438 +3,231 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>You & I Wrapped 2025</title>
-        <link rel="stylesheet" href="style.css" />
+        <title>You &amp; I · Wrapped Archive</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --ink: #1e192b;
+                --ink-soft: #524869;
+                --cream: #fff8ef;
+                --coral: #ff5e5b;
+                --marigold: #ffbe0b;
+                --mint: #06d6a0;
+                --cobalt: #3a86ff;
+            }
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 2rem 1.25rem;
+                font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                color: var(--ink);
+                background:
+                    radial-gradient(circle at 12% 18%, rgba(255, 94, 91, 0.25), transparent 42%),
+                    radial-gradient(circle at 88% 15%, rgba(255, 190, 11, 0.3), transparent 42%),
+                    radial-gradient(circle at 75% 88%, rgba(6, 214, 160, 0.24), transparent 45%),
+                    var(--cream);
+            }
+            .hub {
+                max-width: 880px;
+                width: 100%;
+                text-align: center;
+            }
+            .kicker {
+                display: inline-block;
+                font-size: 0.74rem;
+                font-weight: 800;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                padding: 0.38rem 0.95rem;
+                border-radius: 999px;
+                background: var(--marigold);
+                border: 2px solid var(--ink);
+                box-shadow: 3px 3px 0 var(--ink);
+                margin-bottom: 1.1rem;
+            }
+            h1 {
+                font-family: "Fraunces", Georgia, serif;
+                font-size: clamp(2.5rem, 6vw, 4.2rem);
+                font-weight: 900;
+                line-height: 1.02;
+                letter-spacing: -0.025em;
+                margin-bottom: 0.65rem;
+            }
+            h1 em {
+                color: var(--coral);
+                font-style: italic;
+            }
+            .lead {
+                font-size: 1.05rem;
+                color: var(--ink-soft);
+                margin-bottom: 2.2rem;
+                font-weight: 500;
+            }
+            .years-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            .year-card {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                text-align: left;
+                text-decoration: none;
+                padding: 2rem;
+                border-radius: 28px;
+                border: 2.5px solid var(--ink);
+                box-shadow: 8px 8px 0 var(--ink);
+                transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.22s ease;
+                min-height: 270px;
+                overflow: hidden;
+            }
+            .year-card:hover {
+                transform: translate(-4px, -4px);
+                box-shadow: 12px 12px 0 var(--ink);
+            }
+            .card-2026 {
+                background: linear-gradient(145deg, #ffffff 0%, #fff3dc 55%, #ffe0dc 100%);
+                color: var(--ink);
+            }
+            .card-2025 {
+                background: linear-gradient(145deg, #2d1b2e 0%, #1a1a2e 65%, #341d38 100%);
+                color: #fff;
+            }
+            .card-badge {
+                align-self: flex-start;
+                font-size: 0.72rem;
+                font-weight: 800;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                padding: 0.3rem 0.78rem;
+                border-radius: 999px;
+                border: 1.5px solid var(--ink);
+            }
+            .card-2026 .card-badge {
+                background: var(--mint);
+                color: var(--ink);
+            }
+            .card-2025 .card-badge {
+                background: rgba(255, 215, 0, 0.2);
+                border-color: #ffd700;
+                color: #ffd700;
+            }
+            .card-year {
+                font-family: "Fraunces", Georgia, serif;
+                font-size: clamp(3.2rem, 6vw, 4.4rem);
+                font-weight: 900;
+                line-height: 1;
+                margin: 1rem 0 0.45rem;
+            }
+            .card-2026 .card-year {
+                background: linear-gradient(135deg, #ff5e5b, #ffbe0b, #3a86ff);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .card-2025 .card-year {
+                color: #ffd700;
+            }
+            .card-desc {
+                font-size: 0.96rem;
+                line-height: 1.5;
+                opacity: 0.85;
+                margin-bottom: 1.4rem;
+            }
+            .card-cta {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                font-size: 0.9rem;
+                font-weight: 800;
+                align-self: flex-start;
+                padding: 0.55rem 1.15rem;
+                border-radius: 999px;
+            }
+            .card-2026 .card-cta {
+                background: var(--coral);
+                color: #fff;
+                border: 2px solid var(--ink);
+                box-shadow: 3px 3px 0 var(--ink);
+            }
+            .card-2025 .card-cta {
+                background: rgba(255, 215, 0, 0.18);
+                color: #ffd700;
+                border: 1.5px solid #ffd700;
+            }
+            .swatches {
+                display: flex;
+                gap: 6px;
+                margin-top: 0.4rem;
+            }
+            .swatches i {
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                border: 1.5px solid var(--ink);
+            }
+            .note {
+                margin-top: 1.8rem;
+                font-family: "Caveat", cursive;
+                font-size: 1.55rem;
+                color: var(--ink-soft);
+            }
+            @media (max-width: 700px) {
+                .years-grid { grid-template-columns: 1fr; }
+                .year-card { min-height: 220px; padding: 1.6rem; }
+            }
+        </style>
     </head>
     <body>
-        <!-- Falling Hearts Background -->
-        <div class="hearts-container" id="heartsContainer"></div>
+        <main class="hub">
+            <span class="kicker">OUR WRAPPED COLLECTION</span>
+            <h1>You &amp; I <em>Wrapped</em></h1>
+            <p class="lead">Pick a year to relive all our favorite moments together.</p>
 
-        <div class="wrapped-container">
-            <!-- Slide 1: Title -->
-            <div class="slide active" data-slide="1">
-                <div class="content">
-                    <h1 class="title-main">You & I</h1>
-                    <h2 class="title-sub">Wrapped</h2>
-                    <div class="year">2025</div>
-                </div>
-            </div>
-
-            <!-- Slide 2: About this year -->
-            <div class="slide" data-slide="2">
-                <div class="content">
-                    <p class="text-content">
-                        This year with you has been nothing short of magical.
-                        <br /><br />
-                        Every moment, every laugh, every little adventure—
-                        <br />
-                        it's all been perfect because it was with you.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Slide 3: Stats -->
-            <div class="slide" data-slide="3">
-                <div class="content stats-content">
-                    <div class="stat-item">
-                        <span class="stat-icon">💬</span>
-                        <p>Texts enough to fill a book</p>
+            <section class="years-grid" aria-label="Wrapped editions">
+                <a class="year-card card-2026" href="./2026/">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span class="card-badge">NEW · SUNLIT EDITION</span>
+                            <span class="swatches" aria-hidden="true">
+                                <i style="background:#ff5e5b"></i>
+                                <i style="background:#ffbe0b"></i>
+                                <i style="background:#06d6a0"></i>
+                                <i style="background:#3a86ff"></i>
+                            </span>
+                        </div>
+                        <div class="card-year">2026</div>
+                        <p class="card-desc">
+                            Colorful scrapbook zine with 12 seasonal monthly chapters, a 5×5 honorable mentions quilt, and a built-in soundtrack.
+                        </p>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-icon">📞</span>
-                        <p>Countless calls that made my day</p>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-icon">📸</span>
-                        <p>So many cute pictures together</p>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-icon">❤️</span>
-                        <p>Infinite moments of love</p>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-icon">😊</span>
-                        <p>Smiles that never seemed to end</p>
-                    </div>
-                </div>
-            </div>
+                    <span class="card-cta">Open 2026 Wrapped →</span>
+                </a>
 
-            <div class="slide" data-slide="3.5">
-                <div class="content stats-content">
-                    <div class="stat-item">
-                        <span class="stat-icon">🌙</span>
-                        <p>Late night talks under the stars</p>
+                <a class="year-card card-2025" href="./2025/">
+                    <div>
+                        <span class="card-badge">ISSUE 01 · ARCHIVE</span>
+                        <div class="card-year">2025</div>
+                        <p class="card-desc">
+                            Where it all began — our original midnight-plum &amp; gold memories reel.
+                        </p>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-icon">☕</span>
-                        <p>Coffee dates that turned into forever</p>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-icon">🎶</span>
-                        <p>Songs that remind me of you</p>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-icon">💭</span>
-                        <p>Dreams where you're always there</p>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-icon">✨</span>
-                        <p>Magic in every little moment together</p>
-                    </div>
-                </div>
-            </div>
+                    <span class="card-cta">Revisit 2025 →</span>
+                </a>
+            </section>
 
-            <!-- Slides 4-9: Date collages -->
-            <div class="slide" data-slide="4">
-                <div class="content photo-content">
-                    <h3 class="date-title">The First "Official" Date</h3>
-                    <div class="photo-grid">
-                        <img
-                            src="images/date1/978efcf0-c45e-4fee-97b6-90c8e116e658.jpg"
-                            alt="Date 1 Photo 1"
-                        />
-                        <img
-                            src="images/date1/IMG_2991.JPEG"
-                            alt="Date 1 Photo 2"
-                        />
-                        <img
-                            src="images/date1/IMG_2996.JPEG"
-                            alt="Date 1 Photo 3"
-                        />
-                        <img
-                            src="images/date1/IMG_3033.JPEG"
-                            alt="Date 1 Photo 4"
-                        />
-                        <img
-                            src="images/date1/IMG_3038.JPEG"
-                            alt="Date 1 Photo 5"
-                        />
-                        <img
-                            src="images/date1/IMG_3042.JPEG"
-                            alt="Date 1 Photo 6"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div class="slide" data-slide="5">
-                <div class="content photo-content">
-                    <h3 class="date-title">
-                        Yen sir naangalam date kutitu poga kudatha?
-                    </h3>
-                    <div class="photo-grid">
-                        <img
-                            src="images/date2/IMG_3081.JPEG"
-                            alt="Date 2 Photo 1"
-                        />
-                        <img
-                            src="images/date2/IMG_3096.JPEG"
-                            alt="Date 2 Photo 2"
-                        />
-                        <img
-                            src="images/date2/IMG_3114.JPEG"
-                            alt="Date 2 Photo 3"
-                        />
-                        <img
-                            src="images/date2/IMG_3133.JPEG"
-                            alt="Date 2 Photo 4"
-                        />
-                        <img
-                            src="images/date2/IMG_3136.JPEG"
-                            alt="Date 2 Photo 5"
-                        />
-                        <img
-                            src="images/date2/IMG_3153.JPEG"
-                            alt="Date 2 Photo 6"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div class="slide" data-slide="6">
-                <div class="content photo-content">
-                    <h3 class="date-title">Enga state uh Kerala aano!</h3>
-                    <div class="photo-grid">
-                        <img
-                            src="images/date3/IMG_3408.JPEG"
-                            alt="Date 3 Photo 1"
-                        />
-                        <img
-                            src="images/date3/IMG_3412.JPEG"
-                            alt="Date 3 Photo 2"
-                        />
-                        <img
-                            src="images/date3/IMG_3420.JPEG"
-                            alt="Date 3 Photo 3"
-                        />
-                        <img
-                            src="images/date3/IMG_3422.JPEG"
-                            alt="Date 3 Photo 4"
-                        />
-                        <img
-                            src="images/date3/IMG_3443.JPEG"
-                            alt="Date 3 Photo 5"
-                        />
-                        <img
-                            src="images/date3/IMG_3448.JPEG"
-                            alt="Date 3 Photo 6"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div class="slide" data-slide="7">
-                <div class="content photo-content">
-                    <h3 class="date-title">Pondy Pondy Pondy muah!</h3>
-                    <div class="photo-grid">
-                        <img
-                            src="images/date4/IMG_3546.JPEG"
-                            alt="Date 4 Photo 1"
-                        />
-                        <img
-                            src="images/date4/IMG_3592.JPEG"
-                            alt="Date 4 Photo 2"
-                        />
-                        <img
-                            src="images/date4/IMG_3651.JPEG"
-                            alt="Date 4 Photo 3"
-                        />
-                        <img
-                            src="images/date4/IMG_3656.JPEG"
-                            alt="Date 4 Photo 4"
-                        />
-                        <img
-                            src="images/date4/IMG_3662.JPEG"
-                            alt="Date 4 Photo 5"
-                        />
-                        <img
-                            src="images/date4/IMG_3689.JPEG"
-                            alt="Date 4 Photo 6"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div class="slide" data-slide="8">
-                <div class="content photo-content">
-                    <h3 class="date-title">HAPPY BURRDDAYY!</h3>
-                    <div class="photo-grid">
-                        <img
-                            src="images/date5/IMG_4142.JPEG"
-                            alt="Date 5 Photo 1"
-                        />
-                        <img
-                            src="images/date5/IMG_4149.JPEG"
-                            alt="Date 5 Photo 2"
-                        />
-                        <img
-                            src="images/date5/IMG_4158.JPEG"
-                            alt="Date 5 Photo 3"
-                        />
-                        <img
-                            src="images/date5/IMG_4183.JPEG"
-                            alt="Date 5 Photo 4"
-                        />
-                        <img
-                            src="images/date5/IMG_4187.JPEG"
-                            alt="Date 5 Photo 5"
-                        />
-                        <img
-                            src="images/date5/IMG_4194.JPEG"
-                            alt="Date 5 Photo 6"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div class="slide" data-slide="9">
-                <div class="content photo-content">
-                    <h3 class="date-title">Baby's Hometown</h3>
-                    <div class="photo-grid">
-                        <img
-                            src="images/date6/B41FC70F-2948-4AB8-A5DA-7A03289C16FF.jpg"
-                            alt="Date 6 Photo 1"
-                        />
-                        <img
-                            src="images/date6/IMG_4479.JPEG"
-                            alt="Date 6 Photo 2"
-                        />
-                        <img
-                            src="images/date6/IMG_4537.JPEG"
-                            alt="Date 6 Photo 3"
-                        />
-                        <img
-                            src="images/date6/IMG_4575.JPEG"
-                            alt="Date 6 Photo 4"
-                        />
-                        <img
-                            src="images/date6/IMG_4621.JPEG"
-                            alt="Date 6 Photo 5"
-                        />
-                        <img
-                            src="images/date6/IMG_4642.JPEG"
-                            alt="Date 6 Photo 6"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <!-- Slide 10: Date #7 - Special Memories (18 photos) -->
-            <div class="slide" data-slide="10">
-                <div class="content photo-content">
-                    <h3 class="date-title">And a lot of honorable memories</h3>
-                    <div class="photo-grid photo-grid-large">
-                        <img
-                            src="images/date7/IMG_2968.PNG"
-                            alt="Date 7 Photo 1"
-                        />
-                        <img
-                            src="images/date7/IMG_3070.JPEG"
-                            alt="Date 7 Photo 2"
-                        />
-                        <img
-                            src="images/date7/IMG_3167.JPEG"
-                            alt="Date 7 Photo 3"
-                        />
-                        <img
-                            src="images/date7/IMG_3332.JPEG"
-                            alt="Date 7 Photo 4"
-                        />
-                        <img
-                            src="images/date7/IMG_3356.JPEG"
-                            alt="Date 7 Photo 5"
-                        />
-                        <img
-                            src="images/date7/IMG_3527.PNG"
-                            alt="Date 7 Photo 6"
-                        />
-                        <img
-                            src="images/date7/IMG_3750.JPEG"
-                            alt="Date 7 Photo 7"
-                        />
-                        <img
-                            src="images/date7/IMG_3789.JPEG"
-                            alt="Date 7 Photo 8"
-                        />
-                        <img
-                            src="images/date7/IMG_3940.JPEG"
-                            alt="Date 7 Photo 9"
-                        />
-                        <img
-                            src="images/date7/IMG_3982.JPEG"
-                            alt="Date 7 Photo 10"
-                        />
-                        <img
-                            src="images/date7/IMG_4040.JPEG"
-                            alt="Date 7 Photo 11"
-                        />
-                        <img
-                            src="images/date7/IMG_4091.JPEG"
-                            alt="Date 7 Photo 12"
-                        />
-                        <img
-                            src="images/date7/IMG_4292.JPEG"
-                            alt="Date 7 Photo 13"
-                        />
-                        <img
-                            src="images/date7/IMG_4321.JPEG"
-                            alt="Date 7 Photo 14"
-                        />
-                        <img
-                            src="images/date7/IMG_4357.JPEG"
-                            alt="Date 7 Photo 15"
-                        />
-                        <img
-                            src="images/date7/IMG_4730.JPEG"
-                            alt="Date 7 Photo 16"
-                        />
-                        <img
-                            src="images/date7/IMG_4757.JPEG"
-                            alt="Date 7 Photo 17"
-                        />
-                        <img
-                            src="images/date7/IMG_4815.PNG"
-                            alt="Date 7 Photo 18"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <!-- Slide 11: More text -->
-            <div class="slide" data-slide="11">
-                <div class="content">
-                    <p class="text-content">
-                        Looking back at all these memories,
-                        <br /><br />
-                        I realize how lucky I am to have you in my life.
-                        <br /><br />
-                        Thank you for choosing me.
-                        <br /><br />
-                        Here's to many more adventures together.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Slide 12: Happy New Year -->
-            <div class="slide" data-slide="12">
-                <div class="content">
-                    <h1 class="title-main">Happy</h1>
-                    <h2 class="title-sub">New Year</h2>
-                    <div class="year">2026</div>
-                    <p class="subtitle">
-                        Can't wait to make more memories with you ✨
-                    </p>
-                    <button class="replay-btn" id="replayBtn">
-                        <span class="replay-icon">↻</span>
-                        Watch Again
-                    </button>
-                </div>
-            </div>
-
-            <!-- Navigation indicators -->
-            <div class="dots-container">
-                <div class="dot active" data-dot="1"></div>
-                <div class="dot" data-dot="2"></div>
-                <div class="dot" data-dot="3"></div>
-                <div class="dot" data-dot="4"></div>
-                <div class="dot" data-dot="5"></div>
-                <div class="dot" data-dot="6"></div>
-                <div class="dot" data-dot="7"></div>
-                <div class="dot" data-dot="8"></div>
-                <div class="dot" data-dot="9"></div>
-                <div class="dot" data-dot="10"></div>
-                <div class="dot" data-dot="11"></div>
-                <div class="dot" data-dot="12"></div>
-            </div>
-
-            <!-- Navigation Buttons -->
-            <button class="nav-btn nav-btn-left" id="prevBtn">
-                <span>‹</span>
-            </button>
-            <button class="nav-btn nav-btn-right" id="nextBtn">
-                <span>›</span>
-            </button>
-        </div>
-
-        <!-- Photo Viewer Modal -->
-        <div class="photo-viewer" id="photoViewer">
-            <button class="photo-viewer-close" id="closeViewer">✕</button>
-            <img src="" alt="Zoomed photo" id="viewerImage" />
-        </div>
-
-        <!-- Music Player -->
-        <div class="music-player">
-            <button class="music-btn" id="musicBtn" title="Play/Pause Music">
-                🎵
-            </button>
-        </div>
-        <audio id="bgMusic" loop>
-            <source
-                src="https://www.bensound.com/bensound-music/bensound-cute.mp3"
-                type="audio/mpeg"
-            />
-        </audio>
-
-        <script src="script.js"></script>
+            <p class="note">Here's to adding a new card every December ✨</p>
+        </main>
     </body>
 </html>

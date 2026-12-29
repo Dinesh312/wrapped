@@ -1,92 +1,37 @@
-# 💛 You & I Wrapped 2026
+# 💛 You & I Wrapped Archive (2025 & 2026)
 
-A beautiful, cute, and adorable Spotify-style wrapped site for your girlfriend!
+A collection of Spotify-style year-in-review sites organized by year:
 
-## ✨ Features
+- **`index.html`** — Year Picker hub linking to both editions
+- **`2026/`** — Brand-new **Sunlit Colorful Zine / Scrapbook** edition
+- **`2025/`** — Original dark-plum & gold 2025 edition (archived intact with all `2025/images/`)
 
--   🎨 **Yellow pixelated hearts** falling slowly in the background
--   🌹 **Yellow roses** decorating every slide
--   ✨ **Sparkles** floating around for extra cuteness
--   🎵 **Background music** player with Ghibli-style music
--   🐱 **Oneko cat** following your cursor everywhere
--   📸 **Photo viewer** - click any photo to see it full-screen
--   🎪 **Collage-style** tilted photo layouts
--   🎨 **Purple-dark gradient** background for warmth
--   ⬅️➡️ **Navigation buttons** to move between slides
+## ✨ What's New in `2026/`
 
-## 🎵 Adding Your Own Music
+- 🎨 **Season-matched sunlit palettes** — Every month transitions into its own seasonal color mood (frosty Winter blues & rose, fresh Spring mint/sakura/buttercup, vibrant Summer turquoise/watermelon/gold, cozy Autumn ochre/maple/cinnamon, and festive December pine/cranberry)
+- 🖼️ **12 monthly collage slides (6 photos each)** — Rotating across 6 distinct templates: Polaroid Pinboard, Washi-Tape Postcards, Editorial Magazine Spread, Gallery Frame Wall, Bento Storyboard, and 35mm Filmstrip Contact Sheet
+- 🧱 **5×5 Honorable Mentions Quilt** — Interactive 25-photo grid with full-screen gallery lightbox (prev/next arrows + keyboard support)
+- 🎵 **Built-in Web Audio API Soundtrack** — Two original looping tracks (*Sunlit Stroll* & *Starlight Waltz*) in `2026/music.js` that work 100% offline with zero external dependencies
+- 🎉 **Interactive Confetti Finale** — Celebratory 2027 finale with confetti cannon & replay
 
-The site currently uses a placeholder relaxing soundtrack. To add your own Ghibli-style music:
+## 📸 Swapping In Your 2026 Photos
 
-### Option 1: Use a local file
+All 2026 text, monthly titles, captions, and photo slots live in a single file: **`2026/data.js`**.
 
-1. Download your favorite Ghibli music (make sure you have rights to use it)
-2. Save it in the same folder as your HTML file (e.g., `ghibli-music.mp3`)
-3. Update the audio source in `index.html` (around line 220):
-    ```html
-    <audio id="bgMusic" loop>
-        <source src="ghibli-music.mp3" type="audio/mpeg" />
-    </audio>
-    ```
+1. Place your new photos in `2026/images/jan/` … `dec/` and `2026/images/honorable/`
+2. Replace the `placeholder(...)` calls and `caption` entries in `2026/data.js` with your real image paths (e.g., `"images/jan/photo1.jpg"`)
 
-### Option 2: Use a YouTube URL (requires conversion)
+## 🎵 Using a Custom MP3 (Optional)
 
-1. Find a Ghibli music video on YouTube
-2. Convert it to MP3 using a service like:
-    - youtube-to-mp3.org
-    - ytmp3.cc
-3. Follow Option 1 instructions
+By default, `2026/music.js` synthesizes its own looping soundtrack. To use a local MP3 instead:
 
-### Recommended Ghibli Songs:
+1. Save your audio file as `2026/music.mp3`
+2. In `2026/data.js`, set `meta.customAudioUrl` to `"./music.mp3"`
 
--   "Merry-Go-Round of Life" (Howl's Moving Castle)
--   "One Summer's Day" (Spirited Away)
--   "The Path of Wind" (My Neighbor Totoro)
--   "Always With Me" (Spirited Away)
+## 🚀 Running Locally
 
-## 📸 Adding Your Photos
-
-Replace the placeholder image sources in `index.html`:
-
-```html
-<!-- For Date 1 -->
-<img src="date1-1.jpg" alt="Date 1 Photo 1" />
-<img src="date1-2.jpg" alt="Date 1 Photo 2" />
-<!-- ... and so on -->
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Save your photos in the same folder with the corresponding names, or update the `src` attributes to match your file names.
-
-## 🎨 Customizing
-
-### Change Date Titles
-
-Update the `<h3>` tags in each photo slide (slides 4-9):
-
-```html
-<h3 class="date-title">Our First Adventure</h3>
-```
-
-### Edit Text Content
-
--   **Slide 2**: Opening message (lines 29-32)
--   **Slide 10**: Closing message (lines 160-164)
-
-## 🚀 How to Use
-
-1. Open `index.html` in any modern web browser
-2. Click anywhere or use arrow keys to navigate
-3. Click the music button (🎵) to start/stop the music
-4. Click on any photo to view it full-screen
-5. Enjoy the cute cat following your cursor! 🐱
-
-## 💝 Perfect For
-
--   Anniversary celebrations
--   Year-end reviews
--   Valentine's Day
--   Just showing your love anytime!
-
----
-
-Made with 💛 and lots of cute animations!
+Then open `http://127.0.0.1:8000/` for the Year Picker, `http://127.0.0.1:8000/2026/` for 2026, or `http://127.0.0.1:8000/2025/` for 2025.

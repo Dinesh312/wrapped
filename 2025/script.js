@@ -1,5 +1,5 @@
 let currentSlide = 1;
-const totalSlides = 12;
+const totalSlides = 13;
 const slides = document.querySelectorAll(".slide");
 const dots = document.querySelectorAll(".dot");
 const replayBtn = document.getElementById("replayBtn");
