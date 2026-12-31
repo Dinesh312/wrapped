@@ -38,6 +38,9 @@
     let finaleConfettiFired = false;
     let musicPausedForVideo = false;
 
+    const BLANK_PIXEL =
+        "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
     // ------------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------------
@@ -80,6 +83,15 @@
                                     `<span class="sticker sticker-${escapeHtml(s.color)}">${escapeHtml(s.text)}</span>`
                             )
                             .join("")}
+                    </div>
+                    <div class="preload-status reveal reveal-d3" id="preloadStatus" role="status" aria-live="polite">
+                        <div class="preload-row">
+                            <span class="preload-text" id="preloadText">Loading 2026 memories…</span>
+                            <span class="preload-pct" id="preloadPct">0%</span>
+                        </div>
+                        <div class="preload-track">
+                            <div class="preload-fill" id="preloadFill" style="width: 0%"></div>
+                        </div>
                     </div>
                     <div class="reveal reveal-d4">
                         <button class="cta-btn" data-action="unwrap">
@@ -183,9 +195,9 @@
                 .map((photo, pIdx) => {
                     const isVideo = photo.type === "video";
                     const thumbSrc = isVideo ? photo.poster || photo.src : photo.src;
-                    const imgTag = `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(
+                    const imgTag = `<img src="${BLANK_PIXEL}" data-src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(
                         photo.caption || `${chapter.month} Memory ${pIdx + 1}`
-                    )}" loading="lazy" />`;
+                    )}" decoding="async" />`;
                     const innerMedia = needsWrap
                         ? `<div class="img-wrap">${imgTag}</div>`
                         : imgTag;
@@ -256,7 +268,7 @@
                                     : "";
                                 return `
                             <figure class="quilt-tile${isVideo ? " is-video" : ""}" data-gallery="honorable" data-photo-index="${idx}">
-                                <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(photo.caption)}" loading="lazy" />
+                                <img src="${BLANK_PIXEL}" data-src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(photo.caption)}" decoding="async" />
                                 ${playBadge}
                                 <span class="quilt-num">${pad2(idx + 1)}</span>
                             </figure>
@@ -369,12 +381,117 @@
     }
 
     // ------------------------------------------------------------------------
+    // Progressive Media Preloader & Per-Slide Priority Hydration
+    // ------------------------------------------------------------------------
+    let preloadTotal = 0;
+    let preloadLoaded = 0;
+    const settledImgs = new WeakSet();
+
+    function updatePreloadUI() {
+        const box = document.getElementById("preloadStatus");
+        const textEl = document.getElementById("preloadText");
+        const pctEl = document.getElementById("preloadPct");
+        const fillEl = document.getElementById("preloadFill");
+        if (!box || !textEl || !pctEl || !fillEl || preloadTotal === 0) return;
+
+        const pct = Math.min(100, Math.round((preloadLoaded / preloadTotal) * 100));
+        fillEl.style.width = `${pct}%`;
+        pctEl.textContent = `${pct}%`;
+
+        if (preloadLoaded >= preloadTotal) {
+            box.classList.add("ready");
+            textEl.textContent = `✓ All ${preloadTotal} memories ready to go!`;
+        } else {
+            textEl.textContent = `Loading memories (${preloadLoaded} / ${preloadTotal})…`;
+        }
+    }
+
+    function loadMediaImg(img) {
+        return new Promise((resolve) => {
+            const markSettled = () => {
+                if (!settledImgs.has(img)) {
+                    settledImgs.add(img);
+                    preloadLoaded++;
+                    updatePreloadUI();
+                }
+                resolve();
+            };
+
+            const realSrc = img.dataset.src;
+            if (!realSrc) {
+                if (img.complete && img.naturalWidth > 0) {
+                    img.classList.add("is-loaded");
+                    markSettled();
+                } else {
+                    img.addEventListener("load", () => {
+                        img.classList.add("is-loaded");
+                        markSettled();
+                    }, { once: true });
+                    img.addEventListener("error", markSettled, { once: true });
+                }
+                return;
+            }
+
+            img.addEventListener("load", () => {
+                img.classList.add("is-loaded");
+                markSettled();
+            }, { once: true });
+            img.addEventListener("error", markSettled, { once: true });
+
+            img.src = realSrc;
+            img.removeAttribute("data-src");
+
+            if (img.complete && img.naturalWidth > 0) {
+                img.classList.add("is-loaded");
+                markSettled();
+            }
+        });
+    }
+
+    function hydrateSlide(idx) {
+        const el = slideEls[idx];
+        if (!el || el.dataset.hydrated === "1") return;
+        el.dataset.hydrated = "1";
+        el.querySelectorAll("img[data-src]").forEach((img) => {
+            loadMediaImg(img);
+        });
+    }
+
+    function startBackgroundPreload() {
+        const queue = Array.from(stage.querySelectorAll("img[data-src]"));
+        preloadTotal = queue.length;
+        preloadLoaded = 0;
+        updatePreloadUI();
+        if (preloadTotal === 0) return;
+
+        const CONCURRENCY = 6;
+        let cursor = 0;
+
+        async function worker() {
+            while (cursor < queue.length) {
+                const img = queue[cursor++];
+                if (settledImgs.has(img)) continue;
+                await loadMediaImg(img);
+            }
+        }
+
+        for (let i = 0; i < Math.min(CONCURRENCY, queue.length); i++) {
+            worker();
+        }
+    }
+
+    // ------------------------------------------------------------------------
     // Slide Navigation
     // ------------------------------------------------------------------------
     function goTo(newIndex) {
         if (newIndex < 0 || newIndex >= slideDefs.length) return;
         const prevIndex = currentIndex;
         currentIndex = newIndex;
+
+        // Load current slide immediately, and warm up neighbors for instant flips
+        hydrateSlide(currentIndex);
+        hydrateSlide(currentIndex + 1);
+        hydrateSlide(currentIndex - 1);
 
         slideEls.forEach((el, idx) => {
             el.classList.remove("active", "leaving-up");
@@ -719,5 +836,6 @@
     renderSlides();
     populateFloatingShapes();
     resizeConfetti();
+    startBackgroundPreload();
     goTo(0);
 })();
